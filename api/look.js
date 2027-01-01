@@ -99,7 +99,7 @@ For each picture, first look at the hands and say in object_in_hand what is ther
       });
     }
     const look = { summary: clip(s.summary, 500), customers: s.customers_total, staff: s.staff_total, seated_by_camera: Number(b.seated) || 0,
-      counters: s.counters.slice(0, 12).map((c) => ({ name: clip(c.name, 30), customers: c.customers, staff: c.staff, waiting: c.customers_without_staff, note: clip(c.note, 120) })) };
+      counters: s.counters.slice(0, 12).map((c) => ({ name: clip(String(c.name).replace(/^STAFF AREA:?\s*/i, ""), 30), customers: c.customers, staff: c.staff, waiting: c.customers_without_staff, note: clip(c.note, 120) })) };
     await db(token, { a: "save", cam: b.cam, look, usd, alerts, jpg: alerts.length ? b.small : null });
     return res.status(200).json({ ok: true, alerts: alerts.length });
   } catch (e) {
